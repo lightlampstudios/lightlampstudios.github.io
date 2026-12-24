@@ -7,7 +7,7 @@ const LINKS = {
   tiktok:     "https://www.tiktok.com/@lightlampstudios",
   facebook:   "https://www.facebook.com/profile.php?id=61596765754368",
   instagram:  "https://www.instagram.com/lightlampstudios/",
-  googleplay: ""
+  googleplay: "/#games"
 };
 
 (function () {
@@ -15,7 +15,8 @@ const LINKS = {
   document.querySelectorAll("[data-link]").forEach(function (a) {
     var url = LINKS[a.getAttribute("data-link")];
     if (url) {
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.href = url;
+      if (url.charAt(0) !== "/") { a.target = "_blank"; a.rel = "noopener"; }
       a.classList.remove("is-coming");
     } else {
       a.classList.add("is-coming");
